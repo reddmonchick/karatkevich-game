@@ -1,6 +1,6 @@
 /* ---------- біяграфія: з'яўленне і лінія часу ---------- */
 (function () {
-  const evs = document.querySelectorAll('.ev');
+  const evs = document.querySelectorAll('.ev, .tree, .route, .facts-list li');
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
   }, { threshold: 0.35 });
