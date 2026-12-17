@@ -18,13 +18,18 @@
 
 /* ---------- гульня ---------- */
 const ROOMS = [
-  { id: 'gate', name: 'Брама', letter: 'О' },
-  { id: 'library', name: 'Бібліятэка', letter: 'Р' },
-  { id: 'gallery', name: 'Галерэя', letter: 'Ш' },
-  { id: 'dungeon', name: 'Падзямелле', letter: 'А' },
+  { id: 'gate', name: 'Брама', letter: 'С' },
+  { id: 'library', name: 'Бібліятэка', letter: 'П' },
+  { id: 'gallery', name: 'Галерэя', letter: 'А' },
+  { id: 'chapel', name: 'Капліца', letter: 'Д' },
+  { id: 'family', name: 'Радавая зала', letter: 'Ч' },
+  { id: 'bells', name: 'Званіца', letter: 'Ы' },
+  { id: 'dungeon', name: 'Падзямелле', letter: 'Н' },
+  { id: 'maze', name: 'Падземны ход', letter: 'А' },
   { id: 'treasury', name: 'Скарбніца', letter: null },
 ];
-const SAVE_KEY = 'alshany-save-v1';
+const LETTER_ROOMS = ROOMS.filter((r) => r.letter).length;
+const SAVE_KEY = 'alshany-save-v2';
 let state = load();
 
 const stage = document.getElementById('stage');
@@ -41,9 +46,9 @@ function save() { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }
 function renderTop() {
   const map = document.getElementById('roomsMap');
   map.innerHTML = ROOMS.map((r, i) =>
-    `<li class="${i < state.room ? 'done' : i === state.room ? 'now' : ''}">${i + 1}. ${r.name}</li>`).join('');
+    `<li class="${i < state.room ? 'done' : i === state.room ? 'now' : ''}" title="${r.name}">${i === state.room ? `${i + 1}. ${r.name}` : i + 1}</li>`).join('');
   const inv = document.getElementById('inventory');
-  inv.innerHTML = [0, 1, 2, 3].map((i) =>
+  inv.innerHTML = [...Array(LETTER_ROOMS).keys()].map((i) =>
     `<span class="inv-slot ${state.letters[i] ? 'full' : ''}">${state.letters[i] || ''}</span>`).join('');
 }
 
@@ -52,6 +57,10 @@ const BGS = {
   library: 'radial-gradient(ellipse at 20% 0%, #3d2a17 0%, transparent 55%), radial-gradient(ellipse at 90% 100%, #2b1d10 0%, #0b0806 60%)',
   gallery: 'linear-gradient(180deg, #2a1414 0%, #140a0a 45%, #0b0707 100%)',
   dungeon: 'linear-gradient(#141210, #0a0908)',
+  chapel: 'radial-gradient(ellipse at 50% 0%, #3a2c1a 0%, #140f0a 55%, #0a0806 100%)',
+  family: 'linear-gradient(180deg, #1d1a24 0%, #0f0d12 60%, #0a0909 100%)',
+  bells: 'radial-gradient(ellipse at 50% 100%, #2a2e35 0%, #111317 55%, #090a0c 100%)',
+  maze: 'linear-gradient(#0d0c0b, #080707)',
   treasury: 'radial-gradient(ellipse at 50% 60%, #4a3416 0%, #160f08 55%, #090605 100%)',
 };
 
@@ -66,11 +75,11 @@ function go(i) {
   state.room = i; save(); renderTop();
   const room = ROOMS[i];
   bg.style.background = BGS[room.id];
-  ({ gate, library, gallery, dungeon, treasury })[room.id]();
+  ({ gate, library, gallery, chapel, family, bells, dungeon, maze, treasury })[room.id]();
 }
 
 function head(i, title, text) {
-  return `<p class="room-name">Зала ${i + 1} з 5 · ${ROOMS[i].name}</p>
+  return `<p class="room-name">Зала ${i + 1} з ${ROOMS.length} · ${ROOMS[i].name}</p>
     <h3 class="room-title">${title}</h3>
     <p class="room-text">${text}</p>`;
 }
@@ -92,7 +101,7 @@ function bindHints() {
 
 function award(roomIndex, note) {
   const L = ROOMS[roomIndex].letter;
-  if (!state.letters.includes(L)) state.letters[roomIndex] = L;
+  state.letters[roomIndex] = L;
   save();
   const b = document.createElement('div');
   b.className = 'letter-burst'; b.textContent = L;
@@ -129,7 +138,7 @@ function gate() {
     if (code.join('') === '1930') {
       solved = true;
       document.getElementById('lock').classList.add('open');
-      award(0, 'Замок шчоўкнуў. На ўнутраным баку брамы выразана літара «О».');
+      award(0, 'Замок шчоўкнуў. На ўнутраным баку брамы выразана літара «С».');
     }
   }));
   content.querySelector('[data-next]').addEventListener('click', () => go(1));
@@ -175,7 +184,7 @@ function library() {
     t.textContent = shift(enc, -k);
     if (k === KEY && !solved) {
       solved = true; t.classList.add('solved');
-      award(1, 'Ліст прачытаны. Унізе, пад подпісам, стаіць адна літара: «Р».');
+      award(1, 'Ліст прачытаны. Унізе, пад подпісам, стаіць адна літара: «П».');
     }
   };
   content.querySelectorAll('.dial button').forEach((b) => b.addEventListener('click', () => {
@@ -209,7 +218,7 @@ function gallery() {
     `<div class="puzzle">
       <div class="gallery" id="gal"></div>
       <p class="solved-note"></p>
-      <button class="btn" data-next disabled>Спусціцца ў падзямелле</button>
+      <button class="btn" data-next disabled>Ісці ў капліцу</button>
     </div>` +
     hintRow(['Усе пяць дат ёсць у раздзеле «Жыццё ў датах».', 'Першы ідзе зборнік вершаў, апошні раман пра замак.']));
   bindHints();
@@ -232,28 +241,235 @@ function gallery() {
     picked = null;
     if (order.every((b, i) => b === i)) {
       solved = true; gal.classList.add('solved');
-      award(2, 'За апошняй рамай схаваная ніша. У ёй медная пласцінка з літарай «Ш».');
+      award(2, 'За апошняй рамай схаваная ніша. У ёй медная пласцінка з літарай «А».');
     }
   };
   paint();
   content.querySelector('[data-next]').addEventListener('click', () => go(3));
 }
 
-/* ---- 4. Падзямелле: тры знакі ў цемры ---- */
+/* ---- 4. Капліца: тры свечкі, тры пытанні ---- */
+const QUIZ = [
+  { q: 'Дзе Караткевіч вучыўся ва ўніверсітэце?', a: ['У Мінску', 'У Кіеве', 'У Маскве'], ok: 1 },
+  { q: 'Хто стаў прататыпам старога Данілы Загорскага-Вежы ў «Каласах пад сярпом тваім»?', a: ['Бацька, Сямён Цімафеевіч', 'Брат Валерый', 'Дзед, Васіль Грынкевіч'], ok: 2 },
+  { q: 'Чыйго імя прэмію ён атрымаў за «Чорны замак Альшанскі»?', a: ['Якуба Коласа', 'Янкі Купалы', 'Максіма Багдановіча'], ok: 0 },
+];
+function chapel() {
+  show(head(3, 'Капліца',
+    `На алтары тры згаслыя свечкі. Над імі на сцяне радок: <em>«Агонь загарыцца толькі ад праўды».</em> Адкажыце на тры пытанні пра чалавека, які напісаў гэты замак.`) +
+    `<div class="puzzle">
+      <div class="candles">${QUIZ.map((_, i) => `<div class="candle" id="cd${i}"><span class="flame"></span><span class="wax"></span></div>`).join('')}</div>
+      <div class="quiz" id="quiz"></div>
+      <p class="solved-note"></p>
+      <button class="btn" data-next disabled>Ісці ў радавую залу</button>
+    </div>` +
+    hintRow(['Усе адказы ёсць у раздзелах «Адкуль ён» і «Жыццё ў датах».']));
+  bindHints();
+  let n = 0;
+  const box = document.getElementById('quiz');
+  const ask = () => {
+    const Q = QUIZ[n];
+    box.innerHTML = `<p class="quiz-q">${Q.q}</p><div class="quiz-a">${Q.a.map((a, i) => `<button class="opt" data-i="${i}">${a}</button>`).join('')}</div>`;
+    box.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
+      if (+b.dataset.i !== Q.ok) {
+        b.classList.add('wrong', 'shake'); b.disabled = true;
+        return;
+      }
+      b.classList.add('right');
+      document.getElementById('cd' + n).classList.add('lit');
+      n++;
+      if (n < QUIZ.length) setTimeout(ask, 700);
+      else {
+        box.innerHTML = '';
+        award(3, 'Усе тры свечкі гараць. У іх святле на алтары праступае літара «Д».');
+      }
+    }));
+  };
+  ask();
+  content.querySelector('[data-next]').addEventListener('click', () => go(4));
+}
+
+/* ---- 5. Радавая зала: хто ёсць хто ---- */
+const KIN = [
+  { n: 'Васіль Грынкевіч', r: 'дзед' },
+  { n: 'Сямён Цімафеевіч', r: 'бацька' },
+  { n: 'Надзея Васілеўна', r: 'маці' },
+  { n: 'Валерый', r: 'старэйшы брат' },
+  { n: 'Наталля', r: 'сястра' },
+];
+function family() {
+  const roles = [3, 0, 4, 2, 1];
+  show(head(4, 'Радавая зала',
+    `На сцяне пяць партрэтаў, але таблічкі з подпісамі нехта пазрываў і кінуў на падлогу. Вярніце кожную на месца: націсніце на імя, потым на тое, кім гэты чалавек даводзіўся Уладзіміру.`) +
+    `<div class="puzzle">
+      <div class="kin">
+        <div class="kin-col" id="kinN">${KIN.map((k, i) => `<button class="kin-b" data-n="${i}">${k.n}</button>`).join('')}</div>
+        <div class="kin-col" id="kinR">${roles.map((i) => `<button class="kin-b role" data-r="${i}">${KIN[i].r}</button>`).join('')}</div>
+      </div>
+      <p class="solved-note"></p>
+      <button class="btn" data-next disabled>Падняцца на званіцу</button>
+    </div>` +
+    hintRow(['Сямейнае дрэва ёсць у раздзеле «Адкуль ён», ля фотаздымкаў.']));
+  bindHints();
+  let pick = null, done = 0;
+  content.querySelectorAll('[data-n]').forEach((b) => b.addEventListener('click', () => {
+    if (b.classList.contains('ok')) return;
+    content.querySelectorAll('[data-n]').forEach((x) => x.classList.remove('sel'));
+    b.classList.add('sel'); pick = +b.dataset.n;
+  }));
+  content.querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', () => {
+    if (pick === null || b.classList.contains('ok')) return;
+    const nb = content.querySelector(`[data-n="${pick}"]`);
+    if (+b.dataset.r === pick) {
+      nb.classList.remove('sel'); nb.classList.add('ok'); b.classList.add('ok');
+      pick = null; done++;
+      if (done === KIN.length) award(4, 'Калі апошняя таблічка стала на месца, з-пад партрэта дзеда выпала картка з літарай «Ч».');
+    } else {
+      b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 450);
+    }
+  }));
+  content.querySelector('[data-next]').addEventListener('click', () => go(5));
+}
+
+/* ---- 6. Званіца: паўтарыце мелодыю ---- */
+let bellCtx;
+function ring(i) {
+  const freqs = [262, 330, 392, 523];
+  try {
+    bellCtx = bellCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = bellCtx.currentTime;
+    [1, 2.76].forEach((m, k) => {
+      const o = bellCtx.createOscillator(), g = bellCtx.createGain();
+      o.frequency.value = freqs[i] * m; o.type = 'sine';
+      g.gain.setValueAtTime(k ? 0.08 : 0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + 1.4);
+      o.connect(g).connect(bellCtx.destination); o.start(t); o.stop(t + 1.5);
+    });
+  } catch (e) { /* без гуку гуляем па святле */ }
+  const b = document.getElementById('bell' + i);
+  if (b) { b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); }
+}
+function bells() {
+  const SEQ = [0, 2, 1, 3, 2];
+  show(head(5, 'Званіца',
+    `Пад дахам вежы вісяць чатыры званы. Вартаўнік замка некалі званіў імі сігнал, і дзверы ўніз адчыняюцца толькі на яго. Паслухайце, у якім парадку б'юць званы, і паўтарыце. Кожны раз сігнал будзе на адзін удар даўжэйшы.`) +
+    `<div class="puzzle">
+      <div class="belfry">${[0, 1, 2, 3].map((i) => `<button class="bell" id="bell${i}" data-b="${i}" aria-label="Звон ${i + 1}">
+        <svg viewBox="0 0 80 90"><path d="M40 6 C22 6 16 24 16 44 C16 58 10 66 6 72 H74 C70 66 64 58 64 44 C64 24 58 6 40 6Z"/><circle cx="40" cy="80" r="7"/></svg></button>`).join('')}</div>
+      <p class="counter" id="bellInfo">Націсніце «Паслухаць»</p>
+      <button class="btn btn-ghost" id="listen">Паслухаць</button>
+      <p class="solved-note"></p>
+      <button class="btn" data-next disabled>Спусціцца ў падзямелле</button>
+    </div>` +
+    hintRow(['Калі гук выключаны, сачыце за тым, які звон гайдаецца.', 'Увесь сігнал: 1-ы, 3-і, 2-і, 4-ы, 3-і звон, лічачы злева.']));
+  bindHints();
+  let len = 3, pos = 0, ready = false, solved = false;
+  const info = document.getElementById('bellInfo');
+  const play = () => {
+    ready = false; pos = 0;
+    info.textContent = `Сігнал з ${len} удараў. Слухайце…`;
+    SEQ.slice(0, len).forEach((b, k) => setTimeout(() => ring(b), 300 + k * 700));
+    setTimeout(() => { ready = true; info.textContent = 'Цяпер ваша чарга.'; }, 300 + len * 700);
+  };
+  document.getElementById('listen').addEventListener('click', () => { if (!solved) play(); });
+  content.querySelectorAll('.bell').forEach((b) => b.addEventListener('click', () => {
+    if (solved) return;
+    ring(+b.dataset.b);
+    if (!ready) return;
+    if (+b.dataset.b !== SEQ[pos]) {
+      ready = false; info.textContent = 'Не той звон. Паслухайце яшчэ раз.';
+      return;
+    }
+    pos++;
+    if (pos === len) {
+      ready = false;
+      if (len === SEQ.length) {
+        solved = true; info.textContent = 'Сігнал правільны.';
+        document.getElementById('listen').disabled = true;
+        award(5, 'Апошні ўдар яшчэ гучыць, калі ўнізе з грукатам адчыняецца люк. На яго века выбіта літара «Ы».');
+      } else { len++; info.textContent = 'Правільна! Наступны сігнал даўжэйшы.'; setTimeout(play, 1100); }
+    }
+  }));
+  content.querySelector('[data-next]').addEventListener('click', () => go(6));
+}
+
+/* ---- 8. Падземны ход: лабірынт ---- */
+const MAZE = [
+  '#############',
+  '#S....#.....#',
+  '#.###.#.###.#',
+  '#.#...#...#.#',
+  '#.#.#####.#.#',
+  '#.#.......#.#',
+  '#.#####.#.#.#',
+  '#.......#..E#',
+  '#############',
+];
+function maze() {
+  show(head(7, 'Падземны ход',
+    `Вузкі ход пад замкам, і ў руцэ толькі свечка, якая асвятляе пару крокаў наперад. Знайдзіце выхад у скарбніцу. Ісці можна стрэлкамі на клавіятуры або кнопкамі пад лабірынтам.`) +
+    `<div class="puzzle">
+      <div class="maze" id="maze" style="grid-template-columns:repeat(${MAZE[0].length},1fr)"></div>
+      <div class="pad">
+        <button data-d="0,-1" aria-label="Уверх">▲</button>
+        <div><button data-d="-1,0" aria-label="Улева">◀</button><button data-d="0,1" aria-label="Уніз">▼</button><button data-d="1,0" aria-label="Управа">▶</button></div>
+      </div>
+      <p class="solved-note"></p>
+      <button class="btn" data-next disabled>Адчыніць скарбніцу</button>
+    </div>` +
+    hintRow(['Ад пачатку спачатку ўніз, а потым трымайцеся ніжняга краю.']));
+  bindHints();
+  let px = 1, py = 1, solved = false;
+  const seen = new Set();
+  const el = document.getElementById('maze');
+  const paint = () => {
+    seen.add(px + ',' + py);
+    let h = '';
+    MAZE.forEach((row, y) => [...row].forEach((c, x) => {
+      const d = Math.abs(x - px) + Math.abs(y - py);
+      const vis = d <= 2 ? 'near' : seen.has(x + ',' + y) ? 'seen' : '';
+      const k = c === '#' ? 'w' : c === 'E' ? 'e' : 'f';
+      h += `<i class="${k} ${vis}${x === px && y === py ? ' me' : ''}"></i>`;
+    }));
+    el.innerHTML = h;
+  };
+  const move = (dx, dy) => {
+    if (solved) return;
+    const c = MAZE[py + dy][px + dx];
+    if (c === '#') { el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 300); return; }
+    px += dx; py += dy; paint();
+    if (c === 'E') {
+      solved = true;
+      award(7, 'Ход скончыўся жалезнымі дзвярыма. На іх ручцы выбіта апошняя літара, «А».');
+    }
+  };
+  content.querySelectorAll('.pad button').forEach((b) => b.addEventListener('click', () => {
+    const [dx, dy] = b.dataset.d.split(',').map(Number); move(dx, dy);
+  }));
+  const keys = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+  const onKey = (e) => {
+    if (!document.getElementById('maze')) return document.removeEventListener('keydown', onKey);
+    if (keys[e.key]) { e.preventDefault(); move(...keys[e.key]); }
+  };
+  document.addEventListener('keydown', onKey);
+  paint();
+  content.querySelector('[data-next]').addEventListener('click', () => go(8));
+}
+
+/* ---- 7. Падзямелле: тры знакі ў цемры ---- */
 const MARKS = [
   { x: 12, y: 18, svg: '<path d="M32 6 V58 M14 24 H50"/>' },
   { x: 78, y: 62, svg: '<circle cx="22" cy="20" r="12"/><path d="M30 28 L56 54 M46 44 L52 38 M50 48 L56 42"/>' },
   { x: 46, y: 70, svg: '<path d="M8 50 L12 18 L24 34 L32 12 L40 34 L52 18 L56 50Z"/>' },
 ];
 function dungeon() {
-  show(head(3, 'Падзямелле',
+  show(head(6, 'Падзямелле',
     `Свечка асвятляе толькі кавалак сцяны. Недзе тут на камянях выразаны тры знакі: крыж, ключ і карона. Іх пакінулі тыя, хто хаваў скарб. Вадзіце свечкай (мышкай або пальцам) і націскайце на знойдзеныя знакі.`) +
     `<div class="wall" id="wall">${MARKS.map((m, i) =>
       `<button class="mark" data-m="${i}" style="left:${m.x}%;top:${m.y}%" aria-label="Знак на сцяне"><svg viewBox="0 0 64 64">${m.svg}</svg></button>`).join('')}<div class="wall-dark"></div></div>
     <div class="puzzle" style="flex:0;margin-top:20px">
       <p class="counter">Знойдзена: <b id="cnt">0</b> з 3</p>
       <p class="solved-note"></p>
-      <button class="btn" data-next disabled>Адчыніць скарбніцу</button>
+      <button class="btn" data-next disabled>Лезці ў падземны ход</button>
     </div>` +
     hintRow(['Адзін знак у левым верхнім куце, адзін справа ўнізе, адзін пасярэдзіне ўнізе.']));
   bindHints();
@@ -272,19 +488,18 @@ function dungeon() {
     document.getElementById('cnt').textContent = found;
     if (found === 3) {
       setTimeout(() => wall.classList.add('lit'), 600);
-      award(3, 'Калі тры знакі засвяціліся, адзін камень адсунуўся. За ім літара «А» і прыступкі ўніз.');
+      award(6, 'Калі тры знакі засвяціліся, адзін камень адсунуўся. За ім літара «Н» і вузкі ход у цемру.');
     }
   }));
-  content.querySelector('[data-next]').addEventListener('click', () => go(4));
+  content.querySelector('[data-next]').addEventListener('click', () => go(7));
 }
 
-/* ---- 5. Скарбніца: слова з літар ---- */
+/* ---- 9. Скарбніца: слова з васьмі літар ---- */
+const ANSWER = 'СПАДЧЫНА';
 function treasury() {
-  const letters = ['О', 'Р', 'Ш', 'А'];
-  const tiles = ['Ш', 'А', 'О', 'Р'];
-  const missing = letters.filter((l) => !state.letters.includes(l));
-  show(head(4, 'Скарбніца',
-    `Перад вамі акуты жалезам куфар. На векі чатыры пустыя гнёзды і надпіс: <em>«Назаві горад над Дняпром і Аршыцай, адкуль пачаўся той, хто ўсё гэта апісаў».</em> Складзіце слова з чатырох знойдзеных літар.`) +
+  const tiles = ['Ч', 'А', 'Н', 'С', 'Ы', 'А', 'Д', 'П'];
+  show(head(8, 'Скарбніца',
+    `Перад вамі акуты жалезам куфар. На векі восем пустых гнёздаў і надпіс: <em>«Тут ляжыць тое, што продкі пакідаюць нашчадкам. Так называлася і перадача, якую вёў на тэлебачанні летапісец гэтага замка».</em> Складзіце слова з васьмі знойдзеных літар.`) +
     `<div class="puzzle">
       <svg class="chest" id="chest" viewBox="0 0 220 170" aria-hidden="true">
         <ellipse class="glow" cx="110" cy="80" rx="90" ry="40" fill="rgba(229,174,85,.55)" filter="blur(6px)"/>
@@ -294,20 +509,20 @@ function treasury() {
         <g class="lid"><path d="M20 70 Q20 22 110 22 Q200 22 200 70Z" fill="#5a3a1c" stroke="#c99a4a" stroke-width="3"/>
         <path d="M60 30 V70 M160 30 V70" stroke="#c99a4a" stroke-width="5"/></g>
       </svg>
-      <div class="slots" id="slots">${[0, 1, 2, 3].map(() => '<div class="slot"></div>').join('')}</div>
+      <div class="slots" id="slots">${ANSWER.split('').map(() => '<div class="slot"></div>').join('')}</div>
       <div class="tiles" id="tiles">${tiles.map((t) => `<button class="tile">${t}</button>`).join('')}</div>
       <p class="solved-note"></p>
     </div>` +
-    hintRow(['Гэта горад, дзе нарадзіўся Караткевіч.']));
+    hintRow(['Перадачу Караткевіча шукайце ў «Жыцці ў датах», у 1970-х гадах.', 'Слова пачынаецца на «С», а сярэдзіна — «ДЧЫ».']));
   bindHints();
   const slots = [...content.querySelectorAll('.slot')];
   const tileEls = [...content.querySelectorAll('.tile')];
   const placed = [];
   const paint = () => slots.forEach((s, i) => s.textContent = placed[i] ? placed[i].textContent : '');
   tileEls.forEach((t) => t.addEventListener('click', () => {
-    if (placed.length >= 4) return;
+    if (placed.length >= ANSWER.length) return;
     placed.push(t); t.classList.add('used'); paint();
-    if (placed.length === 4) check();
+    if (placed.length === ANSWER.length) check();
   }));
   slots.forEach((s, i) => s.addEventListener('click', () => {
     if (!placed[i] || content.querySelector('.chest.open')) return;
@@ -315,7 +530,7 @@ function treasury() {
   }));
   function check() {
     const word = placed.map((t) => t.textContent).join('');
-    if (word === 'ОРША') {
+    if (word === ANSWER) {
       document.getElementById('chest').classList.add('open');
       setTimeout(win, 1700);
     } else {
@@ -328,13 +543,13 @@ function treasury() {
 }
 
 function win() {
-  state.room = 5; save(); renderTop();
+  state.room = ROOMS.length; save(); renderTop();
   document.querySelectorAll('.rooms-map li').forEach((l) => l.className = 'done');
   show(`<div class="win-box">
     <p class="room-name">Скарб знойдзены</p>
     <h3 class="room-title">Куфар адчынены</h3>
     <p>Унутры ляжаць старыя граматы, пярсцёнак з гербам і рукапіс, які хтосьці схаваў некалькі стагоддзяў таму. Антон Косміч у рамане таксама дайшоў да скарбу, але галоўным для яго аказаліся людзі і праўда пра мінулае.</p>
-    <p>Уладзімір Караткевіч усё жыццё пісаў пра тое, каб беларусы ведалі сваю гісторыю і не саромеліся яе. Калі гульня спадабалася, прачытайце сам раман «Чорны замак Альшанскі»: там шыфраў, падземных хадоў і пагоняў значна больш.</p>
+    <p>Слова, якое адчыніла куфар, — «спадчына». Так называлася тэлеперадача Караткевіча, і пра гэта ён пісаў усё жыццё: каб беларусы ведалі сваю гісторыю і не саромеліся яе. Калі гульня спадабалася, прачытайце сам раман «Чорны замак Альшанскі»: там шыфраў, падземных хадоў і пагоняў значна больш.</p>
     <div class="hero-actions" style="opacity:1;justify-content:center;margin-top:1.5rem">
       <button class="btn" id="again">Прайсці яшчэ раз</button>
       <a class="btn btn-ghost" href="#life">Вярнуцца да біяграфіі</a>
@@ -370,4 +585,4 @@ function win() {
   });
 })();
 
-if (state.room >= 5) { renderTop(); win(); } else go(state.room);
+if (state.room >= ROOMS.length) { renderTop(); win(); } else go(state.room);
