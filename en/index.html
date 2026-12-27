@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Black Castle of Alshany: a game about Uladzimir Karatkevich</title>
+<meta name="description" content="Uladzimir Karatkevich: his life, his books and a quest game based on the novel “The Black Castle of Alshany”.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Alegreya:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:,">
+<style>@media (max-width:480px){.inv-slots{gap:3px}.inv-slot{width:26px}}</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="sky">
+    <div class="moon"></div>
+    <div class="fog fog-1"></div>
+    <div class="fog fog-2"></div>
+  </div>
+  <svg class="castle" viewBox="0 0 1200 420" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+    <path class="hill-far" d="M0 420 L0 300 C140 270 260 300 380 285 C560 262 760 270 900 290 C1020 306 1110 282 1200 290 L1200 420 Z"/>
+    <g class="trees">
+      <path d="M60 330 L80 268 L100 330Z M95 334 L118 254 L141 334Z M140 330 L158 280 L176 330Z M990 326 L1010 262 L1030 326Z M1030 330 L1056 246 L1082 330Z M1080 326 L1098 276 L1116 326Z"/>
+    </g>
+    <path d="M0 420 L0 345 C150 318 300 336 420 312 C520 292 700 292 820 310 C950 330 1080 312 1200 328 L1200 420 Z"/>
+    <path d="M520 310 L520 232 L530 232 L530 222 L542 222 L542 232 L556 232 L556 222 L568 222 L568 232 L580 232 L580 310 Z"/>
+    <path d="M660 310 L660 244 L670 244 L670 234 L682 234 L682 244 L696 244 L696 234 L708 234 L708 244 L730 244 L730 310 Z"/>
+    <path d="M472 312 L472 184 L522 184 L522 312 Z M464 186 L497 118 L530 186 Z"/>
+    <path d="M582 312 L582 112 L658 112 L658 312 Z M572 114 L620 22 L668 114 Z"/>
+    <path d="M620 24 L620 2 M620 2 L646 9 L620 16" stroke="#07060a" stroke-width="3" fill="#07060a"/>
+    <path d="M728 312 L728 168 L736 168 L736 154 L748 154 L748 168 L760 168 L760 154 L772 154 L772 168 L782 168 L782 312 Z"/>
+    <path d="M612 312 L612 280 C612 264 628 264 628 280 L628 312 Z" fill="#000"/>
+    <rect class="win" x="614" y="150" width="12" height="22" rx="6"/>
+    <rect class="win win-2" x="491" y="214" width="10" height="16" rx="5"/>
+    <rect class="win win-3" x="750" y="196" width="10" height="16" rx="5"/>
+  </svg>
+  <div class="hero-text">
+    <p class="kicker">Orsha · 1930 — Minsk · 1984</p>
+    <h1 class="title"><span>Uladzimir</span><span>Karatkevich</span></h1>
+    <p class="lead">A poet, novelist and playwright from Orsha. He wrote about castles, uprisings and old secrets in such a way that people read the history of Belarus like a detective story.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#roots">His life</a>
+      <a class="btn btn-ghost" href="#game">Go to the castle</a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">scroll down</div>
+</header>
+
+<!-- ============ ROOTS ============ -->
+<section class="roots" id="roots">
+  <div class="roots-text">
+    <h2>Where He Came From</h2>
+    <div class="album">
+      <figure class="ph a1"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Parents_Of_Korotkevich.jpg?width=500" alt="His parents: Nadzeya Vasileuna and Siamion Tsimafeevich" loading="lazy"><figcaption>His parents: Nadzeya Vasileuna and Siamion Tsimafeevich</figcaption></figure>
+      <figure class="ph a2"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Siamja_Karatkievi%C4%8Da.png?width=700" alt="The Karatkevich family, 1928. Uladzimir will be born two years later" loading="lazy"><figcaption>The Karatkevich family, 1928. Uladzimir will be born two years later</figcaption></figure>
+      <figure class="ph a3"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Karatkevicz%26maci.jpg?width=500" alt="Uladzimir with his mother and his sister Natallia, 1937" loading="lazy"><figcaption>Uladzimir with his mother and his sister Natallia, 1937</figcaption></figure>
+    </div>
+    <p>His father, Siamion Tsimafeevich, came from a peasant family in the village of Barsuki near Orsha and worked in a finance office. His mother, Nadzeya Vasileuna, came from the old noble family of Hrynevich. She finished a gymnasium in Mahilyow and for some time taught in a village near Rahachow. She knew world literature well.</p>
+    <p>His mother's father, Vasil Yulyanavich Hrynkevich, influenced the boy most of all. He knew a great many tales and legends and taught his grandson to love nature. Later he became the model for old Danila Zahorski-Vezha in “Ears of Rye Under Your Sickle”. The family also remembered Tamash Hrynevich, a relative of his mother, who was shot in Rahachow for taking part in the uprising of 1863.</p>
+    <figure class="ph wide"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%B0%D0%B3%D0%B0%D1%87%D0%BE%D1%9E._%D0%94%D0%BE%D0%BC_%D0%A3%D0%BB%D0%B0%D0%B4%D0%B7%D1%96%D0%BC%D1%96%D1%80%D0%B0_%D0%9A%D0%B0%D1%80%D0%B0%D1%82%D0%BA%D0%B5%D0%B2%D1%96%D1%87%D0%B0_(01).jpg?width=900" alt="His grandfather's house in Rahachow. Uladzimir spent summer holidays here with his grandmother. Photo: Валацуга, CC BY-SA 3.0" loading="lazy"><figcaption>His grandfather's house in Rahachow. Uladzimir spent summer holidays here with his grandmother. Photo: Валацуга, CC BY-SA 3.0</figcaption></figure>
+    <p>He learned to read at three and a half and wrote his first poems at six. He drew, had perfect pitch and went to a music school. Before the war he wrote a letter to the children's writer Korney Chukovsky and got a reply.</p>
+  </div>
+  <ul class="tree" aria-label="Family">
+    <li class="tree-gen">
+      <div><span class="tree-name">Vasil Hrynkevich</span><span class="tree-y">1861–1945 · grandfather</span></div>
+    </li>
+    <li class="tree-gen tree-pair">
+      <div><span class="tree-name">Siamion Tsimafeevich</span><span class="tree-y">1887–1959 · father</span></div>
+      <div><span class="tree-name">Nadzeya Vasileuna</span><span class="tree-y">1893–1977 · mother</span></div>
+    </li>
+    <li class="tree-gen tree-kids">
+      <div><span class="tree-name">Valery</span><span class="tree-y">1918–1941</span></div>
+      <div><span class="tree-name">Natallia</span><span class="tree-y">1922–2003</span></div>
+      <div class="tree-me"><span class="tree-name">Uladzimir</span><span class="tree-y">1930–1984</span></div>
+    </li>
+  </ul>
+</section>
+
+<!-- ============ WAR ============ -->
+<section class="war" id="war">
+  <div class="war-text">
+    <h2>The War</h2>
+    <p>When the war began, ten-year-old Uladzimir was visiting his sister in Moscow. He was evacuated to the Ryazan region and then to the Urals. He tried to run away to the front. Only in 1943 was his sister able to bring him to their parents in Orenburg. His elder brother Valery was killed at the front in October 1941.</p>
+    <p>In the summer of 1944 he and his mother lived in Kyiv, which had been liberated not long before. He later wrote the story “Chestnut Leaves” about those months. In autumn the family returned to Orsha. Their house and its library had burned down in the war.</p>
+  </div>
+  <svg class="route" viewBox="0 0 640 360" aria-label="His route during the war">
+    <path class="route-line" d="M90 150 C150 80 230 60 300 70 C350 76 380 110 420 120 C480 136 540 150 580 190 C540 250 430 300 330 300 C250 300 190 260 150 250 C120 240 100 200 90 150"/>
+    <g class="stop" style="--d:0s"><circle cx="90" cy="150" r="7"/><text x="30" y="135">Orsha</text></g>
+    <g class="stop" style="--d:.5s"><circle cx="300" cy="70" r="6"/><text x="268" y="50">Moscow · 1941</text></g>
+    <g class="stop" style="--d:1s"><circle cx="420" cy="120" r="6"/><text x="400" y="100">Ryazan</text></g>
+    <g class="stop" style="--d:1.5s"><circle cx="580" cy="190" r="6"/><text x="520" y="170">Urals</text></g>
+    <g class="stop" style="--d:2s"><circle cx="330" cy="300" r="6"/><text x="270" y="332">Orenburg · 1943</text></g>
+    <g class="stop" style="--d:2.5s"><circle cx="150" cy="250" r="6"/><text x="40" y="285">Kyiv · 1944</text></g>
+  </svg>
+</section>
+
+<!-- ============ LIFE ============ -->
+<main>
+<section class="life" id="life">
+  <div class="life-intro">
+    <h2>Life in Dates</h2>
+    <p>Remember a few numbers and titles. You will need them in the castle: its doors open only to those who know the owner of these pages.</p>
+  </div>
+
+  <ol class="timeline">
+    <li class="ev">
+      <span class="year">1930</span>
+      <div class="ev-body">
+        <h3>Orsha</h3>
+        <p>Uladzimir Karatkevich was born in Orsha on 26 November. This town on the Dnieper later appeared in his books more than once.</p>
+      </div>
+    </li>
+    <li class="ev">
+      <span class="year">1954</span>
+      <div class="ev-body">
+        <h3>Kyiv</h3>
+        <p>He graduated from the philology faculty of Kyiv University. For two years he taught Russian language and literature at a village school in Lisovychi near Kyiv, then for two years at School No. 8 in Orsha.</p>
+        <div class="ev-photos"><figure class="ph "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Karatkevicz_student.jpg?width=400" alt="A student, late 1940s" loading="lazy"><figcaption>A student, late 1940s</figcaption></figure><figure class="ph "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Karatkievich_student.jpg?width=400" alt="Kyiv, student years" loading="lazy"><figcaption>Kyiv, student years</figcaption></figure></div>
+      </div>
+    </li>
+    <li class="ev">
+      <span class="year">1958</span>
+      <div class="ev-body">
+        <h3>“Mother's Soul”</h3>
+        <p>His first book of poems came out. In 1958–1960 he studied at the Higher Literary Courses in Moscow. In 1962 he finished screenwriting courses there and became a professional writer.</p>
+        <div class="ev-photos docs"><figure class="ph "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Autobio_Korotkevich.jpg?width=500" alt="Autobiography from his personal file, 25 April 1957" loading="lazy"><figcaption>Autobiography from his personal file, 25 April 1957</figcaption></figure><figure class="ph "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Zajva_Karatkevicza.jpg?width=500" alt="Application to join the Writers' Union, 26 April 1957" loading="lazy"><figcaption>Application to join the Writers' Union, 26 April 1957</figcaption></figure></div>
+      </div>
+    </li>
+    <li class="ev">
+      <span class="year">1962</span>
+      <div class="ev-body">
+        <h3>“The Leonids Will Not Return to Earth”</h3>
+        <p>His first novel. The title is about the Leonid meteor shower, but some saw a hint at Leonid Brezhnev in it, and the novel was renamed “Unforgettable” without the author's permission.</p>
+      </div>
+    </li>
+    <li class="ev">
+      <span class="year">1964</span>
+      <div class="ev-body">
+        <h3>“King Stakh's Wild Hunt”</h3>
+        <p>A story about fog, swamps and a ghostly hunting party. He wrote the first version as a student in Orsha in the summer of 1950, but it was published only fourteen years later. In 1979 Valery Rubinchik made a film based on it.</p>
+      </div>
+    </li>
+    <li class="ev">
+      <span class="year">1965</span>
+      <div class="ev-body">
+        <h3>“Ears of Rye Under Your Sickle”</h3>
+        <p>A long novel about Belarus in the 1850s, on the eve of the 1863 uprising, and about the young prince Ales Zahorski. The censors let it through only after many changes.</p>
+      </div>
+    </li>
+    <li class="ev">
+      <span class="year">1966</span>
+      <div class="ev-body">
+        <h3>“Christ Has Landed in Harodnia”</h3>
+        <p>A novel about 16th-century Harodnia (Grodno), swindlers, inquisitors and a tramp whom people took for Christ. He found the plot in the chronicle of Maciej Stryjkowski. The novel came out in Belarusian only in 1972.</p>
+      </div>
+    </li>
+    <li class="ev">
+      <span class="year year-sm">1970s</span>
+      <div class="ev-body">
+        <h3>“Heritage” (“Spadchyna”)</h3>
+        <p>In the second half of the 1970s he hosted “Heritage”, a programme on Belarusian television about the history and culture of Belarus. He travelled a lot around the country with expeditions and film crews.</p>
+      </div>
+    </li>
+    <li class="ev">
+      <span class="year">1977</span>
+      <div class="ev-body">
+        <h3>“The Land Under White Wings”</h3>
+        <p>A portrait of Belarus: its nature, towns, language, songs and people. He first wrote it in 1971 for a Ukrainian publisher, and it came out in Belarusian in 1977.</p>
+      </div>
+    </li>
+    <li class="ev ev-key">
+      <span class="year">1979</span>
+      <div class="ev-body">
+        <h3>“The Black Castle of Alshany”</h3>
+        <p>A detective novel about the historian Anton Kosmich, who untangles an old mystery of the castle and looks for hidden treasure. He dedicated the novel to his wife Valiantsina. In 1984 it won him the Yakub Kolas State Prize of the BSSR, awarded after his death.</p>
+      </div>
+    </li>
+    <li class="ev">
+      <span class="year">1984</span>
+      <div class="ev-body">
+        <h3>Minsk</h3>
+        <p>In summer he went on a boat trip along the Pripyat with friends, but he fell ill and returned to Minsk on 20 July. Uladzimir Karatkevich died on 25 July at the age of 53. He is buried at the Eastern Cemetery.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="love">
+    <p class="love-quote">“To V. K., to whom I promised this novel ten years ago, with gratitude”</p>
+    <p class="love-src">dedication in “The Black Castle of Alshany”</p>
+    <p class="love-text">In 1967 he met Valiantsina Nikitsina, a lecturer, at a readers' conference in Brest. They married on 19 February 1971 and lived at 36 Karl Marx Street in Minsk together with his mother. Valiantsina became a well-known historian. She died on 28 February 1983. His aunt Yauheniya, with whom he had lived in Kyiv in 1944, died on the same day. He lived for a little more than a year after that.</p>
+  </div>
+
+  <div class="facts">
+    <h2>What People Rarely Mention</h2>
+    <ol class="facts-list">
+      <li><b>The first Belarusian historical detective story.</b> Nobody had written in this genre in Belarusian before Karatkevich.</li>
+      <li><b>An epic in a hundred volumes.</b> In the 1950s he planned a national epic of about a hundred volumes, with children's tales and folklore records.</li>
+      <li><b>A thesis that became a novel.</b> After university he started a thesis on the uprising of 1863. He never finished it, but he wrote “Ears of Rye Under Your Sickle” instead.</li>
+      <li><b>A translator.</b> He translated Byron, Mickiewicz, Catullus and Ivan Franko into Belarusian.</li>
+      <li><b>The grave of Buinitski.</b> With the theatre scholar Uladzimir Niafiod he found the abandoned grave of Ihnat Buinitski, the founder of Belarusian theatre. Thanks to him it was moved to Prazaroki in 1975 and a monument was put up.</li>
+      <li><b>Eighteen languages.</b> His books have been translated into English, French, German, Polish, Ukrainian, Georgian, Mongolian and other languages.</li>
+    </ol>
+  </div>
+
+  <div class="films">
+    <h2>Books on Screen</h2>
+    <div class="filmstrip" role="list">
+      <div class="film" role="listitem"><span>1967</span>Christ Has Landed in Harodnia</div>
+      <div class="film" role="listitem"><span>1973</span>Red Agate</div>
+      <div class="film" role="listitem"><span>1979</span>King Stakh's Wild Hunt</div>
+      <div class="film" role="listitem"><span>1981</span>Chestnut Leaves</div>
+      <div class="film" role="listitem"><span>1983</span>The Black Castle of Alshany</div>
+      <div class="film" role="listitem"><span>1987</span>The Boat of Despair (animated film)</div>
+      <div class="film" role="listitem"><span>1990</span>Mother of the Hurricane</div>
+      <div class="film" role="listitem"><span>1991</span>A Grey Legend</div>
+    </div>
+    <p class="films-note">“A Grey Legend” and “King Stakh's Wild Hunt” were also staged as operas.</p>
+  </div>
+
+  <div class="memory">
+    <h2>Where He Is Remembered</h2>
+    <div class="memory-cols">
+      <p><b>Orsha.</b> The writer's museum at 26 Lenin Street opened in 2000. It has a room rebuilt from his post-war home and the study from his Minsk flat. The monument in the central park has stood there since 1992.</p>
+      <p><b>Vitsebsk and Kyiv.</b> There are monuments in Vitsebsk (1994) and Kyiv (2011). In 2023 a street in Kyiv was named after him.</p>
+      <p><b>Streets and libraries.</b> There are Karatkevich streets in Orsha, Vitsebsk, Grodno, Rahachow, Astravets and Stolin. Libraries in Orsha, Vitsebsk, Navapolatsk and even Tallinn carry his name.</p>
+      <figure class="ph "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pomnik_Uladzimiru_Karatkievi%C4%8Du%2C_Or%C5%A1a._%D0%9F%D0%BE%D0%BC%D0%BD%D1%96%D0%BA_%D0%A3%D0%BB%D0%B0%D0%B4%D0%B7%D1%96%D0%BC%D1%96%D1%80%D1%83_%D0%9A%D0%B0%D1%80%D0%B0%D1%82%D0%BA%D0%B5%D0%B2%D1%96%D1%87%D1%83%2C_%D0%9E%D1%80%D1%88%D0%B0_(2022).jpg?width=700" alt="Monument in Orsha. Photo: Jaŭhien Kisliakoŭ, CC0" loading="lazy"><figcaption>Monument in Orsha. Photo: Jaŭhien Kisliakoŭ, CC0</figcaption></figure>
+      <figure class="ph "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mahi%C5%82a_%C5%AC%C5%82adzimira_Karatkievi%C4%8Da.JPG?width=700" alt="His grave at the Eastern Cemetery in Minsk. Photo: Liashko, CC BY-SA 4.0" loading="lazy"><figcaption>His grave at the Eastern Cemetery in Minsk. Photo: Liashko, CC BY-SA 4.0</figcaption></figure>
+      <p><b>Books.</b> Collected works in 25 volumes have been coming out since 2011. They include his letters, diaries and drawings.</p>
+    </div>
+  </div>
+
+  <div class="about">
+    <div class="about-col">
+      <h2>What Makes Him Special</h2>
+      <p>Before Karatkevich, Belarusian history in literature was mostly sad and heavy. He turned it into an adventure. His books have noble castles, rebels, secret passages, ciphers and love, and one idea behind it all: your own history is interesting and worth knowing.</p>
+      <p>He wrote poems, novels, stories, plays (“Kastus Kalinouski”, “The Bells of Vitsebsk”) and film scripts. His works have been translated into many languages, and teenagers read them at school.</p>
+    </div>
+    <div class="portrait-wrap">
+      <figure class="portrait"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Karatkievich_(1968).jpg?width=800" alt="Uladzimir Karatkevich, 1968" loading="lazy"><figcaption>Uladzimir Karatkevich, 1968</figcaption></figure>
+    <figure class="seal" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+        <circle cx="100" cy="100" r="92"/>
+        <text><textPath href="#circ">· Uladzimir Karatkevich · Black Castle of Alshany ·</textPath></text>
+        <text class="seal-k" x="100" y="122" text-anchor="middle">K</text>
+      </svg>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section class="game-wrap" id="game">
+  <div class="game-head">
+    <h2>The Black Castle of Alshany</h2>
+    <p>A game based on the novel. Like Anton Kosmich, you walk through the castle from the gate to the treasury. There are nine rooms. Eight of them hide one letter each, and together the letters make the word that opens the chest in the treasury.</p>
+  </div>
+
+  <div class="game" id="gameRoot">
+    <div class="game-top">
+      <ol class="rooms-map" id="roomsMap"></ol>
+      <div class="inventory" aria-label="Letters found">
+        <span class="inv-label">Letters:</span>
+        <span class="inv-slots" id="inventory"></span>
+      </div>
+      <button class="icon-btn" id="soundBtn" title="Wind sound" aria-pressed="false">sound: off</button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="stage-bg" id="stageBg"></div>
+      <div class="stage-content" id="stageContent"></div>
+      <div class="darkness" id="darkness"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <details class="credits">
+    <summary>Photo sources</summary>
+    <p>All photos come from Wikimedia Commons. The family photos, the 1968 portrait and the documents are in the public domain. Monument in Orsha: Jaŭhien Kisliakoŭ, CC0. Grave in Minsk: Liashko, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. House in Rahachow: Валацуга, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/Category:Uladzimir_Karatkievi%C4%8D">All files on Commons</a>.</p>
+  </details>
+  <p>An educational project about Uladzimir Karatkevich. The game is based on the novel “The Black Castle of Alshany” (1979).</p>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script src="game.js"></script>
+</body>
+</html>
